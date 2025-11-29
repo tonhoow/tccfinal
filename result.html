@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultado do Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-image: url('pictures/bandeiras.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 0 30px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .logo-flutuante {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      width: 110px;
+      height: auto;
+      z-index: 1000;
+      padding: 10px 20px; 
+    }
+
+    #result-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    h2 {
+      font-size: 32px;
+      color: #0056b3;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    #result-message {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    #level {
+      font-size: 22px;
+      color: #28a745;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    /* BARRA DE PROGRESSO AGORA FICA EM CIMA DO SCORE */
+    #level-bar {
+      width: 100%;
+      height: 25px;
+      background-color: #e9ecef;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    #level-progress {
+      height: 100%;
+      border-radius: 15px;
+      background: linear-gradient(90deg, #007bff, #28a745);
+      width: 0%;
+      transition: width 2s ease-out;
+    }
+
+    /* SCORE E COMBO UM DO LADO DO OUTRO */
+    #score-box {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      font-size: 20px;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    #cta-message {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 25px;
+      background-color: #007bff;
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    #cta-message:hover {
+      background-color: #0056b3;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+    }
+
+    #credits {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: rgba(0, 0, 0, 0.75);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    #credits a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+
+    #credits a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div id="result-container">
+
+    <h2>Resultado do Quiz</h2>
+
+    <p id="result-message"></p>
+    <p id="level"></p>
+
+    <!-- BARRA DE PROGRESSO EM CIMA DO SCORE -->
+    <div id="level-bar">
+      <div id="level-progress"></div>
+    </div>
+
+    <!-- SCORE E COMBO LADO A LADO -->
+    <div id="score-box">
+      <div>🏆Pontos: <strong id="final-score">0</strong></div>
+      <div>💣Combo Máximo: <strong id="final-combo">0</strong></div>
+    </div>
+
+    <a id="cta-message" href="index.html">
+      Venha estudar com a gente!
+    </a>
+  </div>
+
+  <div id="credits">
+    Desenvolvido por <a href="https://www.instagram.com/tonhoow_/" target="_blank">@tonhoow_</a> 
+    <a href="https://www.instagram.com/fran.menk_/" target="_blank">@fran.menk_</a> |
+    <a href="https://www.etecedsongalvao.com.br" target="_blank">Etec Prof. Edson Galvão</a>
+  </div>
+
+  <a href="https://www.cps.sp.gov.br" target="_blank">
+    <img src="pictures/logo cps.png" alt="Logo" class="logo-flutuante">
+  </a>
+
+  <script>
+    window.onload = function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const totalCorrect = parseInt(urlParams.get('totalCorrect'), 10);
+      const level = urlParams.get('level');
+      const score = parseInt(urlParams.get('score'), 10) || 0;
+      const combo = parseInt(urlParams.get('combo'), 10) || 0;
+
+      document.getElementById('result-message').innerHTML =
+        `Você respondeu <strong>${totalCorrect}</strong> questões corretamente!`;
+
+      document.getElementById('level').innerHTML =
+        `Seu nível de conhecimento no idioma é: <strong>${level}</strong>`;
+
+      document.getElementById('final-score').textContent = score;
+      document.getElementById('final-combo').textContent = combo;
+
+      let progressWidth = 0;
+
+      if (level === 'Básico') progressWidth = (totalCorrect / 5) * 100;
+      else if (level === 'Intermediário') progressWidth = (totalCorrect / 10) * 100;
+      else progressWidth = (totalCorrect / 15) * 100;
+
+      document.getElementById('level-progress').style.width = `${progressWidth}%`;
+    };
+  </script>
+</body>
+</html>

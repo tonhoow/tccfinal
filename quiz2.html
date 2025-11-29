@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Espanhol</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative; 
+      background-image: url('pictures/fundo espanhol.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    #quiz-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 600px;
+      max-width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+      z-index: 1;
+      position: relative;
+      opacity: 0;
+      transition: opacity .8s ease;
+    }
+
+    /* Barra de Progresso */
+    #progress-bar {
+      width: 100%;
+      height: 12px;
+      background-color: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    #progress {
+      height: 100%;
+      width: 0%;
+      background-color: #d62828; /* vermelho Espanha */
+      transition: width 0.4s ease;
+    }
+
+    /* Score + Combo */
+    #score-display {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .score-item {
+      background: rgba(0,0,0,0.05);
+      padding: 8px 14px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    #question-container {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    #result-container {
+      font-size: 1.2rem;
+      color: #333;
+      margin-top: 20px;
+    }
+
+    #credits {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+      z-index: 5;
+    }
+
+    #credits a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+
+    .logo-flutuante {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      width: 80px;
+      height: auto;
+      z-index: 10;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="quiz-container">
+
+    <!-- Barra de progresso -->
+    <div id="progress-bar">
+      <div id="progress"></div>
+    </div>
+
+    <!-- SCORE + COMBO -->
+    <div id="score-display">
+      <div class="score-item">🏆Score: <span id="current-score">0</span></div>
+      <div class="score-item">💣Combo: <span id="current-combo">0</span></div>
+    </div>
+
+    <div id="question-container"></div>
+    <div id="result-container"></div>
+  </div>
+
+  <div id="credits">
+    Desenvolvido por 
+    <a href="https://www.instagram.com/tonhoow_/" target="_blank">@tonhoow_</a> 
+    <a href="https://www.instagram.com/fran.menk_/" target="_blank">@fran.menk_</a> |  
+    <a href="https://www.etecedsongalvao.com.br" target="_blank">Etec Prof. Edson Galvão</a>
+  </div>
+
+  <a href="#">
+    <img src="pictures/flagspain.png" alt="Logo" class="logo-flutuante">
+  </a>
+
+  <script src="java2.js"></script>
+</body>
+</html>
